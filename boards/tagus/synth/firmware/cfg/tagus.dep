@@ -1,0 +1,11 @@
+# Numato Tagus board: infrastructure (clocks, 1000BASE-X Ethernet on SFP1, IPbus control)
+# and board-level constraints. Include a device dep (e.g. a200.dep) alongside this one.
+setup settings_v7.tcl
+# Configuration flash: N25Q128 (128 Mbit = 16 MB), quad SPI
+@vivado.mcsfile_options = "-size 16 -interface SPIx4"
+include tagus_infra.dep
+src -c ipbus-firmware:components/ipbus_core ipbus_package.vhd
+# Constraint files are read in the reverse of the order listed: clock_utils.tcl (which
+# defines false_path) is listed last so that it is read before tagus.tcl.
+src --cd ../ucf tagus.tcl
+src -c ipbus-firmware:components/ipbus_util --cd ../ucf clock_utils.tcl

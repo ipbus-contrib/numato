@@ -1,0 +1,5 @@
+# Numato Tagus: Artix-7 XC7A200T-2FBG484I
+@device_family = "artix7"
+@device_name = "xc7a200t"
+@device_package = "fbg484"
+@device_speed = "-2"
