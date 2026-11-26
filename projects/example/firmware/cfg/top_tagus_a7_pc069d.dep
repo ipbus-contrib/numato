@@ -1,0 +1,14 @@
+# ipbus example for a Numato Tagus A7 (XC7A200T) with a pc069d FMC.
+#
+# The pc069d supplies the 125 MHz LVDS GTP reference clock on FMC GBTCLK0_M2C
+# (Tagus MGTREFCLK1_216, pins F10/E10). That clock is already constrained in
+# boards/tagus ucf/tagus.tcl, and the example uses no other pc069d signals,
+# so no extra mezzanine constraints are needed.
+#
+# Create with:
+#   ipbb proj create vivado tagus_a7_pc069d numato:projects/example top_tagus_a7_pc069d.dep
+
+src -c boards/tagus/synth top_tagus.vhd
+include -c boards/tagus/synth a200.dep
+include -c boards/tagus/synth tagus.dep
+include -c ipbus-firmware:components/ipbus_util ipbus_example.dep
